@@ -1,6 +1,6 @@
 # FabPulse engineer report
 
-Generated: 2026-11-18T23:41:11+00:00  
+Generated: 2026-12-27T13:42:23+00:00  
 Window: 2026-08-21 → 2026-11-18  
 Tools: 12 · Events: 309,796 · Faults: 7,191
 

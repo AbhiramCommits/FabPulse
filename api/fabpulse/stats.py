@@ -134,6 +134,9 @@ def detect_run_rules(
     3. Two of three consecutive points beyond 2σ on the same side.
     4. Four of five consecutive points beyond 1σ on the same side.
 
+    Rules 3 and 4 are signalled only on a point that is itself beyond the zone.
+    Without that, one excursion is counted again on the normal points after it.
+
     Args:
         values: Ordered time-series values (NaNs are skipped).
         center: Center line (process mean).
@@ -189,7 +192,7 @@ def detect_run_rules(
             window = clean[end - 2 : end + 1]
             for side in (1, -1):
                 count = sum(1 for v in window if side * (v - center) > 2 * sigma)
-                if count >= 2:
+                if count >= 2 and side * (window[-1] - center) > 2 * sigma:
                     add(end, "rule_3_two_of_three_2sigma", "2 of 3 points beyond 2σ on one side")
                     break
 
@@ -199,7 +202,7 @@ def detect_run_rules(
             window = clean[end - RUN_WINDOW + 1 : end + 1]
             for side in (1, -1):
                 count = sum(1 for v in window if side * (v - center) > sigma)
-                if count >= 4:
+                if count >= 4 and side * (window[-1] - center) > sigma:
                     add(end, "rule_4_four_of_five_1sigma", "4 of 5 points beyond 1σ on one side")
                     break
 

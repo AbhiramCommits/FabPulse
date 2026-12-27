@@ -10,6 +10,8 @@ Schema
                   fact_tool_event  >── 1 dim_shift
                   fact_tool_event  >── 0..1 dim_fault
 
+    dim_sensor 1 ──< fact_sensor_reading >── 1 fact_process_run >── dim_date, dim_shift
+
 ``date_key`` is the *operational* date: intervals belonging to the night (C)
 shift before 06:00 UTC are attributed to the previous calendar day so that each
 shift stays inside one analytical day.
@@ -151,7 +153,45 @@ Index(
 Index("ix_fact_fault", fact_tool_event.c.fault_key)
 Index("ix_fact_state", fact_tool_event.c.state)
 
-ALL_TABLES = (dim_tool, dim_date, dim_shift, dim_fault, fact_tool_event)
+# Real process data (UCI SECOM) has runs and sensor readings, not tool events, so
+# it gets its own facts. They share the date and shift dimensions.
+dim_sensor = Table(
+    "dim_sensor",
+    metadata,
+    Column("sensor_key", Integer, primary_key=True),
+    Column("sensor_id", String(8), nullable=False, unique=True),
+    Column("n_readings", Integer, nullable=False),
+    Column("is_constant", Boolean, nullable=False),
+)
+
+fact_process_run = Table(
+    "fact_process_run",
+    metadata,
+    Column("run_key", Integer, primary_key=True),
+    Column("date_key", Integer, ForeignKey("dim_date.date_key"), nullable=False),
+    Column("shift_key", SmallInteger, ForeignKey("dim_shift.shift_key"), nullable=False),
+    Column("ts", DateTime(timezone=True), nullable=False),
+    Column("failed", Boolean, nullable=False),
+)
+
+fact_sensor_reading = Table(
+    "fact_sensor_reading",
+    metadata,
+    Column("sensor_key", Integer, ForeignKey("dim_sensor.sensor_key"), primary_key=True),
+    Column("run_key", Integer, ForeignKey("fact_process_run.run_key"), primary_key=True),
+    Column("value", Float, nullable=False),
+)
+
+ALL_TABLES = (
+    dim_tool,
+    dim_date,
+    dim_shift,
+    dim_fault,
+    fact_tool_event,
+    dim_sensor,
+    fact_process_run,
+    fact_sensor_reading,
+)
 
 
 def date_key(value) -> int:

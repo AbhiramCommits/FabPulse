@@ -13,11 +13,13 @@ max per endpoint plus an overall p95. It is deliberately dependency-light
 from __future__ import annotations
 
 import argparse
+import json
 import math
 import statistics
 import sys
 import time
 from dataclasses import dataclass
+from pathlib import Path
 
 import httpx
 
@@ -98,6 +100,7 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="Benchmark the FabPulse API")
     parser.add_argument("--base-url", default="http://127.0.0.1:8000")
     parser.add_argument("--iterations", type=int, default=20)
+    parser.add_argument("--json-out", help="also write the table as JSON")
     args = parser.parse_args(argv)
 
     try:
@@ -122,6 +125,17 @@ def main(argv: list[str] | None = None) -> int:
         f"{'overall':<20} {len(all_samples):>3} "
         f"{overall.p50:>9.1f} {overall.p95:>9.1f} {overall.maximum:>9.1f}"
     )
+    if args.json_out:
+        table = {
+            result.label: {
+                "p50_ms": round(result.p50, 1),
+                "p95_ms": round(result.p95, 1),
+                "max_ms": round(result.maximum, 1),
+            }
+            for result in [*results, overall]
+        }
+        payload = {"iterations_per_endpoint": args.iterations, "latency": table}
+        Path(args.json_out).write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8")
     return 0
 
 

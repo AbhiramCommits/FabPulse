@@ -1,0 +1,60 @@
+{
+  "iterations_per_endpoint": 20,
+  "latency": {
+    "health": {
+      "p50_ms": 11.0,
+      "p95_ms": 12.3,
+      "max_ms": 13.0
+    },
+    "meta/filters": {
+      "p50_ms": 5.4,
+      "p95_ms": 5.8,
+      "max_ms": 7.8
+    },
+    "kpis": {
+      "p50_ms": 352.2,
+      "p95_ms": 359.8,
+      "max_ms": 360.8
+    },
+    "timeseries": {
+      "p50_ms": 332.5,
+      "p95_ms": 335.9,
+      "max_ms": 337.2
+    },
+    "boxplot": {
+      "p50_ms": 182.7,
+      "p95_ms": 185.0,
+      "max_ms": 187.8
+    },
+    "pareto": {
+      "p50_ms": 24.1,
+      "p95_ms": 24.9,
+      "max_ms": 25.7
+    },
+    "heatmap": {
+      "p50_ms": 27.9,
+      "p95_ms": 30.4,
+      "max_ms": 30.8
+    },
+    "shifts/delta": {
+      "p50_ms": 229.2,
+      "p95_ms": 232.2,
+      "max_ms": 234.6
+    },
+    "events page": {
+      "p50_ms": 26.2,
+      "p95_ms": 28.8,
+      "max_ms": 29.6
+    },
+    "report/summary": {
+      "p50_ms": 1121.7,
+      "p95_ms": 1150.4,
+      "max_ms": 1156.3
+    },
+    "overall": {
+      "p50_ms": 105.3,
+      "p95_ms": 1120.7,
+      "max_ms": 1156.3
+    }
+  }
+}

@@ -7,15 +7,25 @@ NPM ?= npm
 UVICORN_PORT ?= 8000
 FABPULSE_URL ?= http://127.0.0.1:$(UVICORN_PORT)
 CI_RAW := data/ci-raw
+SECOM_SHA256 := eea568baf3c2229096d7d294cf0b096b5502bd96d92c0b80a65b84714059be8e
 CI_DB ?= sqlite:///$(ROOT)/data/fabpulse_ci.db
 
-.PHONY: setup gen ingest api web test python-test web-test ci lint schema snapshot report clean
+.PHONY: setup secom gen ingest api web test python-test web-test ci lint schema snapshot report clean
 
 setup: ## Create the Python virtualenv and install backend + frontend deps
 	python3.11 -m venv .venv
 	$(ROOT)/.venv/bin/pip install --upgrade pip
 	$(ROOT)/.venv/bin/pip install -r api/requirements-dev.txt
 	cd web && $(NPM) ci
+
+secom: data/secom/secom.data ## Load the real SECOM data into data/secom.db and test the SPC rules on it
+	cd api && $(PY) -m fabpulse.secom --src ../data/secom --out ../reports/secom_results.json
+
+data/secom/secom.data:
+	mkdir -p data/secom
+	curl -fsSL -o data/secom/secom.zip https://archive.ics.uci.edu/static/public/179/secom.zip
+	echo "$(SECOM_SHA256)  data/secom/secom.zip" | shasum -a 256 -c -
+	unzip -qo data/secom/secom.zip -d data/secom
 
 gen: ## Generate the synthetic raw equipment logs (CSV + Parquet)
 	$(PY) data/generate.py --out data/raw

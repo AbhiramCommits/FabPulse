@@ -60,7 +60,36 @@ CREATE TABLE fact_tool_event (
 	CONSTRAINT fk_fact_tool_event_shift_key_dim_shift FOREIGN KEY(shift_key) REFERENCES dim_shift (shift_key), 
 	CONSTRAINT fk_fact_tool_event_fault_key_dim_fault FOREIGN KEY(fault_key) REFERENCES dim_fault (fault_key)
 );
-CREATE INDEX ix_fact_date_shift ON fact_tool_event (date_key, shift_key);
 CREATE INDEX ix_fact_fault ON fact_tool_event (fault_key);
-CREATE INDEX ix_fact_state ON fact_tool_event (state);
 CREATE INDEX ix_fact_tool_ts ON fact_tool_event (tool_key, ts);
+CREATE INDEX ix_fact_state ON fact_tool_event (state);
+CREATE INDEX ix_fact_date_shift ON fact_tool_event (date_key, shift_key);
+
+CREATE TABLE dim_sensor (
+	sensor_key SERIAL NOT NULL, 
+	sensor_id VARCHAR(8) NOT NULL, 
+	n_readings INTEGER NOT NULL, 
+	is_constant BOOLEAN NOT NULL, 
+	CONSTRAINT pk_dim_sensor PRIMARY KEY (sensor_key), 
+	CONSTRAINT uq_dim_sensor_sensor_id UNIQUE (sensor_id)
+);
+
+CREATE TABLE fact_process_run (
+	run_key SERIAL NOT NULL, 
+	date_key INTEGER NOT NULL, 
+	shift_key SMALLINT NOT NULL, 
+	ts TIMESTAMP WITH TIME ZONE NOT NULL, 
+	failed BOOLEAN NOT NULL, 
+	CONSTRAINT pk_fact_process_run PRIMARY KEY (run_key), 
+	CONSTRAINT fk_fact_process_run_date_key_dim_date FOREIGN KEY(date_key) REFERENCES dim_date (date_key), 
+	CONSTRAINT fk_fact_process_run_shift_key_dim_shift FOREIGN KEY(shift_key) REFERENCES dim_shift (shift_key)
+);
+
+CREATE TABLE fact_sensor_reading (
+	sensor_key INTEGER NOT NULL, 
+	run_key INTEGER NOT NULL, 
+	value FLOAT NOT NULL, 
+	CONSTRAINT pk_fact_sensor_reading PRIMARY KEY (sensor_key, run_key), 
+	CONSTRAINT fk_fact_sensor_reading_sensor_key_dim_sensor FOREIGN KEY(sensor_key) REFERENCES dim_sensor (sensor_key), 
+	CONSTRAINT fk_fact_sensor_reading_run_key_fact_process_run FOREIGN KEY(run_key) REFERENCES fact_process_run (run_key)
+);

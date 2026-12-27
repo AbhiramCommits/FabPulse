@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-18T23:41:16+00:00",
+  "generated_at": "2026-12-27T13:42:26+00:00",
   "filters": {
     "from_date": null,
     "to_date": null,
@@ -56,7 +56,7 @@
       "metric": "throughput_wph",
       "severity": "CRITICAL",
       "headline": "Tool TRACK-04 throughput averaged 43.3 wph over 90 days, 1.5% above the fleet mean; 7 of 90 days fell below the lower control limit (3\u03c3), bottoming at 30.9 wph (-3.45\u03c3) on Nov 05, 2026 (p < 0.001).",
-      "detail": "21 run-rule violations alongside 7 out-of-control days in total; the excursion spans Nov 01, 2026 to Nov 07, 2026.",
+      "detail": "19 run-rule violations alongside 7 out-of-control days in total; the excursion spans Nov 01, 2026 to Nov 07, 2026.",
       "deviation_sigma": -3.454,
       "start_date": "2026-11-01",
       "end_date": "2026-11-07",
@@ -67,7 +67,7 @@
       "metric": "yield_pct",
       "severity": "CRITICAL",
       "headline": "Tool SCANNER-02 yield averaged 98.47% over 90 days, 0.1% below the fleet mean; 5 of 90 days fell below the lower control limit (3\u03c3), bottoming at 92.63% (-4.22\u03c3) on Oct 26, 2026 (p < 0.001).",
-      "detail": "19 run-rule violations alongside 5 out-of-control days in total; the excursion spans Oct 24, 2026 to Oct 28, 2026.",
+      "detail": "17 run-rule violations alongside 5 out-of-control days in total; the excursion spans Oct 24, 2026 to Oct 28, 2026.",
       "deviation_sigma": -4.223,
       "start_date": "2026-10-24",
       "end_date": "2026-10-28",
@@ -262,6 +262,6 @@
     "fault_events": 7191,
     "fault_codes": 15,
     "out_of_control_points": 19,
-    "run_rule_violations": 159
+    "run_rule_violations": 151
   }
 }

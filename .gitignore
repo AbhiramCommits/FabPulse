@@ -18,6 +18,7 @@ data/*.db-journal
 data/*.db-wal
 data/*.db-shm
 data/ci-raw/
+data/secom/
 
 # Node / Vite
 web/node_modules/

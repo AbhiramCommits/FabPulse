@@ -23,6 +23,13 @@ yield must be aggregated, and adding lot-level analysis needs a new fact table.
 The date dimension is operational-date based so the night shift does not split
 across analytical days.
 
+**Update: real process data.** UCI SECOM has production runs and sensor readings,
+not tool events. It gets its own facts, `fact_process_run` and
+`fact_sensor_reading`, plus `dim_sensor`, and shares `dim_date` and `dim_shift`.
+I did not invent tools, states or yields to fit it into `fact_tool_event`. It
+loads into a separate database because the console takes its date range from
+`dim_date`.
+
 ## ADR-002 — Push heavy aggregation into SQL, keep distribution math in pandas
 
 **Context.** The warehouse holds ~310k facts. Availability needs grouped duration

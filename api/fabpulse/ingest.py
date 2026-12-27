@@ -332,6 +332,21 @@ def _install_date(tool_id: str, first_seen: date) -> date:
     return first_seen - timedelta(days=60 + digest % 700)
 
 
+def build_date_dimension(first: date, last: date) -> pd.DataFrame:
+    """Return one ``dim_date`` row per day from *first* to *last*, without gaps."""
+    days = pd.date_range(first, last, freq="D").date
+    dates = pd.DataFrame({"date": days})
+    dates["date_key"] = [
+        d.year * 10000 + d.month * 100 + d.day for d in dates["date"]
+    ]
+    dates["year"] = [d.year for d in dates["date"]]
+    dates["month"] = [d.month for d in dates["date"]]
+    dates["iso_week"] = [d.isocalendar().week for d in dates["date"]]
+    dates["day_of_week"] = [d.isoweekday() for d in dates["date"]]
+    dates["is_weekend"] = [d.isoweekday() >= 6 for d in dates["date"]]
+    return dates
+
+
 def build_dimensions(
     events: pd.DataFrame,
 ) -> dict[str, pd.DataFrame]:
@@ -361,16 +376,7 @@ def build_dimensions(
 
     operational = events["operational_date"]
     min_day, max_day = operational.min(), operational.max()
-    days = pd.date_range(min_day, max_day, freq="D").date
-    dates = pd.DataFrame({"date": days})
-    dates["date_key"] = [
-        d.year * 10000 + d.month * 100 + d.day for d in dates["date"]
-    ]
-    dates["year"] = [d.year for d in dates["date"]]
-    dates["month"] = [d.month for d in dates["date"]]
-    dates["iso_week"] = [d.isocalendar().week for d in dates["date"]]
-    dates["day_of_week"] = [d.isoweekday() for d in dates["date"]]
-    dates["is_weekend"] = [d.isoweekday() >= 6 for d in dates["date"]]
+    dates = build_date_dimension(min_day, max_day)
 
     shifts = pd.DataFrame(SHIFT_ROWS, columns=["shift_key", "shift_code", "start_hour", "end_hour"])
     faults = pd.DataFrame(

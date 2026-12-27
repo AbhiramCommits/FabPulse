@@ -1,0 +1,332 @@
+{
+  "source": "UCI SECOM, https://doi.org/10.24432/C54305",
+  "warehouse_rows": {
+    "dim_date": 91,
+    "dim_shift": 3,
+    "dim_sensor": 590,
+    "fact_process_run": 1567,
+    "fact_sensor_reading": 882579
+  },
+  "missing_readings": 41951,
+  "constant_sensors": 116,
+  "load_s": 1.6,
+  "analysis_s": 4.1,
+  "runs": 1567,
+  "failed_runs": 104,
+  "failed_pct": 6.64,
+  "first_run": "2008-07-19 11:55:00",
+  "last_run": "2008-10-17 06:07:00",
+  "sensors_charted": 474,
+  "by_month": [
+    {
+      "month": "2008-07",
+      "runs": 65,
+      "failed": 15
+    },
+    {
+      "month": "2008-08",
+      "runs": 559,
+      "failed": 50
+    },
+    {
+      "month": "2008-09",
+      "runs": 588,
+      "failed": 18
+    },
+    {
+      "month": "2008-10",
+      "runs": 355,
+      "failed": 21
+    }
+  ],
+  "by_shift": [
+    {
+      "shift": "A",
+      "runs": 492,
+      "failed": 31
+    },
+    {
+      "shift": "B",
+      "runs": 568,
+      "failed": 40
+    },
+    {
+      "shift": "C",
+      "runs": 507,
+      "failed": 33
+    }
+  ],
+  "limits_from_all_runs": {
+    "rule_1_3sigma": {
+      "flags": 6116,
+      "runs_flagged_pct": 80.7,
+      "mean_flags_failed_run": 5.62,
+      "mean_flags_passed_run": 3.78,
+      "auc": 0.567,
+      "auc_95": [
+        0.508,
+        0.623
+      ]
+    },
+    "rule_2_eight_same_side": {
+      "flags": 10721,
+      "runs_flagged_pct": 96.7,
+      "mean_flags_failed_run": 6.56,
+      "mean_flags_passed_run": 6.86,
+      "auc": 0.487,
+      "auc_95": [
+        0.432,
+        0.542
+      ]
+    },
+    "rule_3_two_of_three_2sigma": {
+      "flags": 4147,
+      "runs_flagged_pct": 75.2,
+      "mean_flags_failed_run": 2.78,
+      "mean_flags_passed_run": 2.64,
+      "auc": 0.521,
+      "auc_95": [
+        0.472,
+        0.574
+      ]
+    },
+    "rule_4_four_of_five_1sigma": {
+      "flags": 11682,
+      "runs_flagged_pct": 97.2,
+      "mean_flags_failed_run": 6.93,
+      "mean_flags_passed_run": 7.49,
+      "auc": 0.456,
+      "auc_95": [
+        0.396,
+        0.515
+      ]
+    },
+    "any_rule": {
+      "flags": 29511,
+      "runs_flagged_pct": 99.9,
+      "mean_flags_failed_run": 19.9,
+      "mean_flags_passed_run": 18.76,
+      "auc": 0.507,
+      "auc_95": [
+        0.45,
+        0.565
+      ]
+    }
+  },
+  "alarms": [
+    {
+      "min_sensors_beyond_3sigma": 1,
+      "runs": 1265,
+      "failed_runs": 85,
+      "precision_pct": 6.7,
+      "recall_pct": 81.7
+    },
+    {
+      "min_sensors_beyond_3sigma": 5,
+      "runs": 462,
+      "failed_runs": 38,
+      "precision_pct": 8.2,
+      "recall_pct": 36.5
+    },
+    {
+      "min_sensors_beyond_3sigma": 10,
+      "runs": 126,
+      "failed_runs": 15,
+      "precision_pct": 11.9,
+      "recall_pct": 14.4
+    },
+    {
+      "min_sensors_beyond_3sigma": 20,
+      "runs": 39,
+      "failed_runs": 8,
+      "precision_pct": 20.5,
+      "recall_pct": 7.7
+    }
+  ],
+  "limits_from_first_half": {
+    "baseline_passed_runs": 716,
+    "monitored_runs": 784,
+    "monitored_failed_runs": 37,
+    "rules": {
+      "rule_1_3sigma": {
+        "flags": 8500,
+        "runs_flagged_pct": 100.0,
+        "mean_flags_failed_run": 10.59,
+        "mean_flags_passed_run": 10.85,
+        "auc": 0.479,
+        "auc_95": [
+          0.388,
+          0.581
+        ]
+      },
+      "rule_2_eight_same_side": {
+        "flags": 6122,
+        "runs_flagged_pct": 99.0,
+        "mean_flags_failed_run": 7.41,
+        "mean_flags_passed_run": 7.83,
+        "auc": 0.496,
+        "auc_95": [
+          0.414,
+          0.582
+        ]
+      },
+      "rule_3_two_of_three_2sigma": {
+        "flags": 8356,
+        "runs_flagged_pct": 99.7,
+        "mean_flags_failed_run": 9.16,
+        "mean_flags_passed_run": 10.73,
+        "auc": 0.402,
+        "auc_95": [
+          0.309,
+          0.494
+        ]
+      },
+      "rule_4_four_of_five_1sigma": {
+        "flags": 14493,
+        "runs_flagged_pct": 99.9,
+        "mean_flags_failed_run": 16.35,
+        "mean_flags_passed_run": 18.59,
+        "auc": 0.416,
+        "auc_95": [
+          0.336,
+          0.503
+        ]
+      },
+      "any_rule": {
+        "flags": 27156,
+        "runs_flagged_pct": 100.0,
+        "mean_flags_failed_run": 32.78,
+        "mean_flags_passed_run": 34.73,
+        "auc": 0.453,
+        "auc_95": [
+          0.369,
+          0.539
+        ]
+      }
+    }
+  },
+  "pareto": {
+    "sensors_with_flags": 440,
+    "sensors_for_80_pct": 196,
+    "top": [
+      {
+        "sensor": "S039",
+        "flags": 71,
+        "cumulative_pct": 1.2,
+        "linked_to_failure": false
+      },
+      {
+        "sensor": "S577",
+        "flags": 70,
+        "cumulative_pct": 2.3,
+        "linked_to_failure": false
+      },
+      {
+        "sensor": "S575",
+        "flags": 68,
+        "cumulative_pct": 3.4,
+        "linked_to_failure": false
+      },
+      {
+        "sensor": "S578",
+        "flags": 62,
+        "cumulative_pct": 4.4,
+        "linked_to_failure": true
+      },
+      {
+        "sensor": "S573",
+        "flags": 60,
+        "cumulative_pct": 5.4,
+        "linked_to_failure": false
+      },
+      {
+        "sensor": "S574",
+        "flags": 60,
+        "cumulative_pct": 6.4,
+        "linked_to_failure": true
+      },
+      {
+        "sensor": "S576",
+        "flags": 57,
+        "cumulative_pct": 7.3,
+        "linked_to_failure": true
+      },
+      {
+        "sensor": "S559",
+        "flags": 56,
+        "cumulative_pct": 8.2,
+        "linked_to_failure": false
+      },
+      {
+        "sensor": "S161",
+        "flags": 54,
+        "cumulative_pct": 9.1,
+        "linked_to_failure": false
+      },
+      {
+        "sensor": "S296",
+        "flags": 54,
+        "cumulative_pct": 10.0,
+        "linked_to_failure": false
+      }
+    ]
+  },
+  "association": {
+    "linked_sensors": 23,
+    "linked_after_removing_monthly_means": 6,
+    "linked_in_top_of_pareto": 3,
+    "top_of_pareto_size": 23,
+    "strongest": [
+      {
+        "sensor": "S130",
+        "q": 5.5e-06,
+        "flags": 0
+      },
+      {
+        "sensor": "S060",
+        "q": 1e-05,
+        "flags": 5
+      },
+      {
+        "sensor": "S104",
+        "q": 2e-05,
+        "flags": 7
+      },
+      {
+        "sensor": "S029",
+        "q": 0.00097,
+        "flags": 0
+      },
+      {
+        "sensor": "S112",
+        "q": 0.0025,
+        "flags": 1
+      },
+      {
+        "sensor": "S317",
+        "q": 0.0034,
+        "flags": 10
+      },
+      {
+        "sensor": "S126",
+        "q": 0.0034,
+        "flags": 17
+      },
+      {
+        "sensor": "S131",
+        "q": 0.005,
+        "flags": 4
+      },
+      {
+        "sensor": "S123",
+        "q": 0.0066,
+        "flags": 6
+      },
+      {
+        "sensor": "S128",
+        "q": 0.0078,
+        "flags": 6
+      }
+    ]
+  }
+}

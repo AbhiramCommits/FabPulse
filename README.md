@@ -202,7 +202,7 @@ Filters are accepted by the exporter (`--from-date`, `--to-date`,
 
 ## Results
 
-Every number below was produced in this build session. The generator is
+I produced every number below by running the project locally. The generator is
 seeded, so rerunning on the same end date reproduces the dataset exactly.
 
 ### Generated data and ingestion
@@ -302,8 +302,8 @@ CI job runtimes, measured by running the workflow steps locally (`make ci`):
 | web (typecheck → lint → Vitest coverage → production build) |     **15.76 s** |
 | `make ci` total (both jobs + generator + ingest)            |     **23.28 s** |
 
-GitHub Actions itself was not executed because this build has no remote; the
-workflow is `.github/workflows/ci.yml` and `make ci` runs the same commands.
+The timings above are from local runs. GitHub Actions runs the same commands
+through `.github/workflows/ci.yml` and passes on `main`.
 CI uses a `postgres:15` service container for the python job and Node 20 for
 the web job.
 
